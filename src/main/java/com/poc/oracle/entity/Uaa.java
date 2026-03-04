@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Uaa {
 
-    // Fields from UAA_STEP_INSTANCE (si.*)
     private BigDecimal stepKey;
     private BigDecimal flowKey;
     private BigDecimal stepDefineKey;
@@ -35,9 +34,7 @@ public class Uaa {
     private String memo;
     private String txNo;
 
-    // Field from UAA_FLOW_INSTANCE (fi.DOC_DESC)
     private String docDesc;
 
-    // Field from UAA_USER (u.USER_NAME AS CREATOR_NAME)
     private String creatorName;
 }

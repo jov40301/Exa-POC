@@ -24,13 +24,7 @@ public class QueryController {
     @PostMapping("/query")
     public ResponseEntity<?> query(@RequestBody QueryRequest request) {
         try {
-            // Oracle查詢 - 取得所有使用者資料
-            List<Uaa> result = uaaService.getData(
-                    request.getUserKey(),
-                    request.getDeptKey(),
-                    request.getApId(),
-                    request.getTaskId()
-            );
+            List<Uaa> result = uaaService.getData(request);
             return ResponseEntity.ok().body(
                 new QueryResponse("Oracle查詢成功", result)
             );
@@ -40,4 +34,15 @@ public class QueryController {
                     .body(new QueryResponse("查詢失敗: " + e.getMessage(), null));
         }
     }
+
+    // @PostMapping("/query")
+    // public int query(@RequestBody QueryRequest request) {
+    //     try {
+    //         List<Uaa> result = uaaService.getData(request);
+    //         return result.size();
+    //     } catch (Exception e) {
+    //         e.printStackTrace();
+    //         return -1;
+    //     }
+    // }
 }
